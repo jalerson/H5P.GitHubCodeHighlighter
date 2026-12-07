@@ -1,0 +1,60 @@
+{
+  "l10n": {
+    "openCodespacesLabel": "Abrir no GitHub Codespaces",
+    "newTabNotice": "(abre em uma nova aba)",
+    "viewOnGitHubLabel": "Ver no GitHub",
+    "copyLabel": "Copiar",
+    "copiedLabel": "Copiado!",
+    "copyErrorLabel": "Não foi possível copiar",
+    "loadingLabel": "Carregando código do GitHub...",
+    "loadErrorLabel": "Não foi possível carregar o código do GitHub.",
+    "invalidUrlLabel": "URL de código do GitHub inválida."
+  },
+  "examples": [
+    {
+      "id": "python-codespaces",
+      "title": "Python — Palavras mais frequentes (#L21-L22 + Codespaces)",
+      "tag": "Python",
+      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py#L21-L22",
+      "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces"
+    },
+    {
+      "id": "javascript-nord",
+      "title": "JavaScript — Tema Nord + botão acima",
+      "tag": "JavaScript",
+      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/javascript/requisicoes.js#L14-L19",
+      "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces",
+      "display": {
+        "buttonPosition": "above",
+        "theme": "nord"
+      }
+    },
+    {
+      "id": "css-sem-codespaces",
+      "title": "CSS — Sem botão Codespaces + altura máxima",
+      "tag": "CSS",
+      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/css/style.css",
+      "display": {
+        "maxHeight": 280,
+        "highlightLines": "1-6"
+      }
+    },
+    {
+      "id": "java-tabsize",
+      "title": "Java — Tab 4 espaços + múltiplos destaques",
+      "tag": "Java",
+      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/java/Main.java#L10-L15",
+      "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces",
+      "display": {
+        "tabSize": 4,
+        "highlightLines": "1,3"
+      }
+    },
+    {
+      "id": "html-raw",
+      "title": "HTML — URL raw.githubusercontent.com",
+      "tag": "HTML",
+      "codeUrl": "https://raw.githubusercontent.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/main/examples/html/index.html"
+    }
+  ]
+}

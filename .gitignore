@@ -1,0 +1,5 @@
+node_modules/
+.h5p-libraries/
+dist/
+.DS_Store
+*.log

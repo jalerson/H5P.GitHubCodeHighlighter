@@ -1,0 +1,35 @@
+{
+  "title": "GitHub Code Highlighter",
+  "description": "Fetches a source file directly from GitHub, renders it with syntax highlighting (CodeMirror), and optionally adds a button to open a GitHub Codespaces template repository.",
+  "machineName": "H5P.GitHubCodeHighlighter",
+  "majorVersion": 1,
+  "minorVersion": 0,
+  "patchVersion": 0,
+  "runnable": 1,
+  "embedTypes": [
+    "iframe"
+  ],
+  "author": "Jalerson Lima",
+  "license": "MIT",
+  "coreApi": {
+    "majorVersion": 1,
+    "minorVersion": 24
+  },
+  "preloadedJs": [
+    {
+      "path": "h5p-github-code-highlighter.js"
+    }
+  ],
+  "preloadedCss": [
+    {
+      "path": "h5p-github-code-highlighter.css"
+    }
+  ],
+  "preloadedDependencies": [
+    {
+      "machineName": "CodeMirror",
+      "majorVersion": 1,
+      "minorVersion": 0
+    }
+  ]
+}

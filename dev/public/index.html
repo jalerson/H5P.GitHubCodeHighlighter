@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Player H5P · GitHub Code Highlighter</title>
+  <link rel="icon" id="favicon" href="data:,">
+  <link rel="stylesheet" href="/public/player.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img id="library-icon" src="data:," alt="" width="28" height="28">
+      <div>
+        <strong id="library-title">H5P.GitHubCodeHighlighter</strong>
+        <span id="library-version" class="muted"></span>
+      </div>
+    </div>
+    <span class="muted">Código carregado direto do GitHub (<code>raw.githubusercontent.com</code>)</span>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="Exemplos">
+      <h2>Exemplos</h2>
+      <ul id="example-list"></ul>
+    </nav>
+
+    <main id="main">
+      <div id="warnings"></div>
+      <div id="players"></div>
+    </main>
+  </div>
+
+  <script src="/h5p-standalone/main.bundle.js"></script>
+  <script src="/public/player.js"></script>
+</body>
+</html>

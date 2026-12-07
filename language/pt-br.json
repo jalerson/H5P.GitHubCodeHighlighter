@@ -1,0 +1,107 @@
+{
+  "semantics": [
+    {
+      "label": "URL do código no GitHub",
+      "description": "URL de um arquivo público no GitHub, ex.: https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py. Suporta âncoras #L10 e #L10-L20 para destacar linhas automaticamente, além de URLs raw.githubusercontent.com."
+    },
+    {
+      "label": "URL do repositório modelo do GitHub Codespaces",
+      "description": "Opcional. URL de um repositório do GitHub usado como modelo do Codespaces, ex.: https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces (ou com /tree/branch). Deixe em branco para ocultar o botão do Codespaces."
+    },
+    {
+      "label": "Opções de exibição",
+      "fields": [
+        {
+          "label": "Posição do botão do Codespaces",
+          "options": [
+            {
+              "label": "Acima do código"
+            },
+            {
+              "label": "Abaixo do código"
+            }
+          ]
+        },
+        {
+          "label": "Tema de cores",
+          "options": [
+            {
+              "label": "Claro (Padrão)"
+            },
+            {
+              "label": "Escuro (Nord)"
+            }
+          ]
+        },
+        {
+          "label": "Altura máxima (px)",
+          "description": "Altura máxima em pixels do bloco de código. Use 0 para não limitar."
+        },
+        {
+          "label": "Mostrar números de linha"
+        },
+        {
+          "label": "Quebra automática de linha",
+          "description": "Quebra linhas longas em várias linhas em vez de exibir barra de rolagem horizontal."
+        },
+        {
+          "label": "Permitir recolher blocos de código",
+          "description": "Exibe um ícone na margem para recolher ou expandir blocos de código."
+        },
+        {
+          "label": "Tamanho da tabulação",
+          "description": "Largura visual de um caractere de tabulação (1 a 8 espaços)."
+        },
+        {
+          "label": "Destacar linhas",
+          "description": "Opcional. Linhas ou intervalos separados por vírgula (ex.: 1,3,5-7). Combinado com eventual âncora #L da URL do GitHub."
+        },
+        {
+          "label": "Sobrescrever linguagem",
+          "description": "Opcional. Deixe em branco para detectar automaticamente pelo nome do arquivo. Exemplos: Python, JavaScript, HTML, CSS, Java, C++."
+        }
+      ]
+    },
+    {
+      "label": "Textos da interface",
+      "fields": [
+        {
+          "label": "Texto do botão do Codespaces",
+          "default": "Abrir no GitHub Codespaces"
+        },
+        {
+          "label": "Aviso de nova aba (leitores de tela)",
+          "default": "(abre em uma nova aba)"
+        },
+        {
+          "label": "Texto do link Ver no GitHub",
+          "default": "Ver no GitHub"
+        },
+        {
+          "label": "Texto do botão Copiar",
+          "default": "Copiar"
+        },
+        {
+          "label": "Texto de confirmação ao copiar",
+          "default": "Copiado!"
+        },
+        {
+          "label": "Texto de erro ao copiar",
+          "default": "Não foi possível copiar"
+        },
+        {
+          "label": "Mensagem de carregamento",
+          "default": "Carregando código do GitHub..."
+        },
+        {
+          "label": "Mensagem de erro ao carregar",
+          "default": "Não foi possível carregar o código do GitHub."
+        },
+        {
+          "label": "Mensagem de URL inválida",
+          "default": "URL de código do GitHub inválida."
+        }
+      ]
+    }
+  ]
+}

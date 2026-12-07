@@ -1,0 +1,9 @@
+{
+  "description": "H5P libraries required to play and pack H5P.GitHubCodeHighlighter. Pinned to commits; update the ref to upgrade.",
+  "libraries": [
+    {
+      "repository": "DegrangeM/H5P-CodeMirror",
+      "ref": "838ffe78a1b4607981a3d282b03210763ed71459"
+    }
+  ]
+}

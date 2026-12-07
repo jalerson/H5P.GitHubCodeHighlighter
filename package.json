@@ -1,0 +1,33 @@
+{
+  "name": "h5p-github-code-highlighter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "H5P content type that fetches code directly from GitHub, renders it with CodeMirror syntax highlighting, and optionally shows an \"Open in GitHub Codespaces\" button.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jalerson Lima",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jalerson/H5P.GitHubCodeHighlighter.git"
+  },
+  "homepage": "https://github.com/jalerson/H5P.GitHubCodeHighlighter#readme",
+  "keywords": [
+    "h5p",
+    "github",
+    "codemirror",
+    "github-codespaces",
+    "code-highlighter"
+  ],
+  "engines": {
+    "node": ">=22.2"
+  },
+  "scripts": {
+    "setup": "node scripts/fetch-libraries.mjs",
+    "dev": "node dev/server.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "pack": "node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "h5p-standalone": "^3.8.2"
+  }
+}

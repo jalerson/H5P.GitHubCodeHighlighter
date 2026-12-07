@@ -1,0 +1,182 @@
+[
+  {
+    "name": "codeUrl",
+    "type": "text",
+    "label": "GitHub code URL",
+    "description": "Public GitHub file URL, e.g. https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py. Supports #L10 and #L10-L20 anchors to highlight lines automatically, as well as raw.githubusercontent.com URLs.",
+    "importance": "high",
+    "regexp": {
+      "pattern": "^https://((www\\.)?github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(blob|raw)/.+|raw\\.githubusercontent\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/.+)$"
+    }
+  },
+  {
+    "name": "codespacesRepoUrl",
+    "type": "text",
+    "label": "GitHub Codespaces template repository URL",
+    "description": "Optional. URL of a GitHub repository used as a Codespaces template, e.g. https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces (or with /tree/branch). Leave empty to hide the Codespaces button.",
+    "importance": "high",
+    "optional": true,
+    "regexp": {
+      "pattern": "^https://(www\\.)?github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(\\.git)?(/tree/.+)?/?$"
+    }
+  },
+  {
+    "name": "display",
+    "type": "group",
+    "label": "Display options",
+    "importance": "low",
+    "expanded": false,
+    "fields": [
+      {
+        "name": "buttonPosition",
+        "type": "select",
+        "label": "Codespaces button position",
+        "default": "below",
+        "options": [
+          {
+            "value": "above",
+            "label": "Above the code"
+          },
+          {
+            "value": "below",
+            "label": "Below the code"
+          }
+        ]
+      },
+      {
+        "name": "theme",
+        "type": "select",
+        "label": "Color theme",
+        "default": "default",
+        "options": [
+          {
+            "value": "default",
+            "label": "Light (Default)"
+          },
+          {
+            "value": "nord",
+            "label": "Dark (Nord)"
+          }
+        ]
+      },
+      {
+        "name": "maxHeight",
+        "type": "number",
+        "label": "Max height (px)",
+        "description": "Maximum height in pixels of the code block. Set to 0 for no limit.",
+        "default": 0,
+        "min": 0,
+        "step": 1
+      },
+      {
+        "name": "lineNumbers",
+        "type": "boolean",
+        "label": "Show line numbers",
+        "default": true
+      },
+      {
+        "name": "lineWrapping",
+        "type": "boolean",
+        "label": "Automatic line wrapping",
+        "description": "Wrap long lines across multiple rows instead of showing a horizontal scrollbar.",
+        "default": true
+      },
+      {
+        "name": "foldGutter",
+        "type": "boolean",
+        "label": "Allow folding code blocks",
+        "description": "Display a fold icon in the gutter to collapse/expand code blocks.",
+        "default": true
+      },
+      {
+        "name": "tabSize",
+        "type": "number",
+        "label": "Tab size",
+        "description": "Visual width of a tab character (1 to 8 spaces).",
+        "default": 2,
+        "min": 1,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "name": "highlightLines",
+        "type": "text",
+        "label": "Highlight lines",
+        "description": "Optional. Comma-separated line numbers or ranges (e.g. 1,3,5-7). Combined with any #L anchor in the GitHub URL.",
+        "default": "",
+        "optional": true
+      },
+      {
+        "name": "language",
+        "type": "text",
+        "label": "Language override",
+        "description": "Optional. Leave empty to detect automatically from the file name. Examples: Python, JavaScript, HTML, CSS, Java, C++.",
+        "default": "",
+        "optional": true
+      }
+    ]
+  },
+  {
+    "name": "l10n",
+    "type": "group",
+    "label": "User interface texts",
+    "importance": "low",
+    "common": true,
+    "fields": [
+      {
+        "name": "openCodespacesLabel",
+        "type": "text",
+        "label": "Codespaces button text",
+        "default": "Open in GitHub Codespaces"
+      },
+      {
+        "name": "newTabNotice",
+        "type": "text",
+        "label": "New tab notice (screen readers)",
+        "default": "(opens in a new tab)"
+      },
+      {
+        "name": "viewOnGitHubLabel",
+        "type": "text",
+        "label": "View on GitHub link text",
+        "default": "View on GitHub"
+      },
+      {
+        "name": "copyLabel",
+        "type": "text",
+        "label": "Copy button text",
+        "default": "Copy"
+      },
+      {
+        "name": "copiedLabel",
+        "type": "text",
+        "label": "Copied feedback text",
+        "default": "Copied!"
+      },
+      {
+        "name": "copyErrorLabel",
+        "type": "text",
+        "label": "Copy error feedback text",
+        "default": "Could not copy"
+      },
+      {
+        "name": "loadingLabel",
+        "type": "text",
+        "label": "Loading message",
+        "default": "Loading code from GitHub..."
+      },
+      {
+        "name": "loadErrorLabel",
+        "type": "text",
+        "label": "Load error message",
+        "default": "Could not load code from GitHub."
+      },
+      {
+        "name": "invalidUrlLabel",
+        "type": "text",
+        "label": "Invalid URL message",
+        "default": "Invalid GitHub code URL."
+      }
+    ]
+  }
+]
