@@ -29,31 +29,31 @@ const {
 
 test('parseGitHubCodeUrl converts standard github.com blob URLs to raw URLs', () => {
   const parsed = parseGitHubCodeUrl(
-    'https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py'
+    'https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py'
   );
   assert.deepEqual({ ...parsed }, {
     owner: 'jalerson',
-    repo: 'H5P.CodeHighlighterGitHubCodespaces',
-    repository: 'jalerson/H5P.CodeHighlighterGitHubCodespaces',
-    fileName: 'contador_palavras.py',
-    filePath: 'examples/python/contador_palavras.py',
-    rawUrl: 'https://raw.githubusercontent.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/main/examples/python/contador_palavras.py',
-    viewUrl: 'https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py',
+    repo: 'H5P.GitHubCodeHighlighter',
+    repository: 'jalerson/H5P.GitHubCodeHighlighter',
+    fileName: 'word_counter.py',
+    filePath: 'examples/python/word_counter.py',
+    rawUrl: 'https://raw.githubusercontent.com/jalerson/H5P.GitHubCodeHighlighter/main/examples/python/word_counter.py',
+    viewUrl: 'https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py',
     anchorHighlightLines: ''
   });
 });
 
 test('parseGitHubCodeUrl preserves #L line anchors and strips query strings from rawUrl', () => {
   const parsed = parseGitHubCodeUrl(
-    'https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py?plain=1#L21-L22'
+    'https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py?plain=1#L21-L22'
   );
   assert.equal(
     parsed.rawUrl,
-    'https://raw.githubusercontent.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/main/examples/python/contador_palavras.py'
+    'https://raw.githubusercontent.com/jalerson/H5P.GitHubCodeHighlighter/main/examples/python/word_counter.py'
   );
   assert.equal(
     parsed.viewUrl,
-    'https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py#L21-L22'
+    'https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py#L21-L22'
   );
   assert.equal(parsed.anchorHighlightLines, '21-22');
 });
@@ -123,8 +123,8 @@ test('mergeHighlightLines merges anchor and manual ranges without duplicates', (
 
 test('buildCodespacesUrl builds quickstart=1 URLs and handles optional/invalid inputs', () => {
   assert.equal(
-    buildCodespacesUrl('https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces'),
-    'https://codespaces.new/jalerson/H5P.CodeHighlighterGitHubCodespaces?quickstart=1'
+    buildCodespacesUrl('https://github.com/jalerson/H5P.GitHubCodeHighlighter'),
+    'https://codespaces.new/jalerson/H5P.GitHubCodeHighlighter?quickstart=1'
   );
   assert.equal(
     buildCodespacesUrl(' https://www.github.com/owner/repo.git/ '),
@@ -168,8 +168,8 @@ test('resolveLanguageMode detects languages via CodeMirror mode/meta.js', {
   );
 
   const cm = ctx.CodeMirror;
-  assert.equal(resolveLanguageMode('', 'contador_palavras.py', cm).name, 'Python');
-  assert.equal(resolveLanguageMode('', 'requisicoes.js', cm).name, 'JavaScript');
+  assert.equal(resolveLanguageMode('', 'word_counter.py', cm).name, 'Python');
+  assert.equal(resolveLanguageMode('', 'requests.js', cm).name, 'JavaScript');
   assert.equal(resolveLanguageMode('', 'Main.java', cm).name, 'Java');
   assert.equal(resolveLanguageMode('', 'index.html', cm).name, 'HTML');
   assert.equal(resolveLanguageMode('', 'style.css', cm).name, 'CSS');

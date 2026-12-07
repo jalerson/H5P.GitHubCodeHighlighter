@@ -30,7 +30,10 @@ function loadComponent() {
 
 const Component = loadComponent();
 
-test('every example has a unique id and valid GitHub URLs matching semantics regexes', () => {
+test('every example has a unique id and valid self-contained GitHub URLs matching semantics regexes', () => {
+  const pkg = readJson(path.join(ROOT, 'package.json'));
+  const repoMatch = pkg.repository.url.match(/github\.com\/([^/]+\/[^/]+?)(?:\.git)?$/);
+  const expectedRepo = repoMatch[1];
   const codeUrlPattern = new RegExp(semantics.find((f) => f.name === 'codeUrl').regexp.pattern);
   const repoUrlPattern = new RegExp(semantics.find((f) => f.name === 'codespacesRepoUrl').regexp.pattern);
   const ids = new Set();
@@ -40,11 +43,17 @@ test('every example has a unique id and valid GitHub URLs matching semantics reg
     ids.add(example.id);
     assert.match(example.id, /^[\w-]+$/);
     assert.match(example.codeUrl, codeUrlPattern, example.id);
-    assert.ok(Component.parseGitHubCodeUrl(example.codeUrl), example.id);
+
+    const parsed = Component.parseGitHubCodeUrl(example.codeUrl);
+    assert.ok(parsed, example.id);
+    assert.equal(parsed.repository, expectedRepo, `${example.id} must reference ${expectedRepo}`);
+    assert.ok(existsSync(path.join(ROOT, parsed.filePath)), `${example.id}: missing local file ${parsed.filePath}`);
 
     if (example.codespacesRepoUrl) {
       assert.match(example.codespacesRepoUrl, repoUrlPattern, example.id);
-      assert.ok(Component.buildCodespacesUrl(example.codespacesRepoUrl), example.id);
+      const codespacesUrl = Component.buildCodespacesUrl(example.codespacesRepoUrl);
+      assert.ok(codespacesUrl, example.id);
+      assert.ok(codespacesUrl.includes(`/${expectedRepo}`), `${example.id} Codespaces URL must reference ${expectedRepo}`);
     }
   }
 });

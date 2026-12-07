@@ -8,7 +8,7 @@ An **H5P** content type (`H5P.GitHubCodeHighlighter`) that fetches a source file
 
 The goal is to keep source code in **one single place** (its GitHub repository), without duplicating code inside H5P content files.
 
-This repository is also a **GitHub Codespaces template**: clicking the badge above launches a ready-to-use Node.js 24 environment that installs dependencies and starts the H5P development player automatically.
+This repository is also a **GitHub Codespaces template**: clicking the badge above launches a ready-to-use environment with Node.js 24, Python 3.12, and Java 21 that installs dependencies and starts the H5P development player automatically.
 
 ---
 
@@ -29,7 +29,7 @@ This repository is also a **GitHub Codespaces template**: clicking the badge abo
 | Field | Required | Description |
 |---|---|---|
 | **GitHub code URL** (`codeUrl`) | Yes | Public GitHub file URL (`github.com/.../blob/...`, `github.com/.../raw/...`, or `raw.githubusercontent.com/...`). Supports `#L10` and `#L10-L20` anchors. |
-| **GitHub Codespaces template repository URL** (`codespacesRepoUrl`) | No | Template repository URL (e.g. `https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces` or with `/tree/<branch>`). Leave empty to hide the button. |
+| **GitHub Codespaces template repository URL** (`codespacesRepoUrl`) | No | Template repository URL (e.g. `https://github.com/jalerson/H5P.GitHubCodeHighlighter` or with `/tree/<branch>`). Leave empty to hide the button. |
 | **Display options** (`display`) | No | Button position (`below`/`above`), color theme (`default`/`nord`), max height (`maxHeight`), line numbers (`lineNumbers`), line wrapping (`lineWrapping`), fold gutter (`foldGutter`), tab size (`tabSize`), highlight lines (`highlightLines`), and language override (`language`). |
 | **User interface texts** (`l10n`) | No | Translatable UI labels (Codespaces button, Copy/Copied, View on GitHub, loading and error messages). |
 
@@ -65,6 +65,18 @@ npm run dev     # http://127.0.0.1:8080  (set PORT=xxxx for another port)
 ```
 
 The player uses [h5p-standalone](https://github.com/tunapanda/h5p-standalone) and builds each example on the fly from [`examples/examples.json`](examples/examples.json). Use `#all` in the URL to view all examples together.
+
+---
+
+## Examples
+
+| Example | File | Run command |
+|---|---|---|
+| Python | [`examples/python/word_counter.py`](examples/python/word_counter.py) | `python examples/python/word_counter.py` |
+| JavaScript | [`examples/javascript/requests.js`](examples/javascript/requests.js) | `node examples/javascript/requests.js` |
+| CSS | [`examples/css/style.css`](examples/css/style.css) | *(used by the HTML example)* |
+| Java | [`examples/java/Main.java`](examples/java/Main.java) | `java examples/java/Main.java` |
+| HTML | [`examples/html/index.html`](examples/html/index.html) | `python -m http.server 8000 --directory examples` → open `/html/` |
 
 ---
 

@@ -17,14 +17,14 @@ h5p-github-code-highlighter.css
 language/.en.json, language/pt-br.json   ← semantics.json translations
 dev/server.mjs, dev/public/              ← development player (h5p-standalone)
 docs/player.png                          ← README screenshot of the rendered component
-examples/examples.json                   ← sample items pointing to real public GitHub URLs
+examples/examples.json + examples/<lang>/ ← self-contained sample files & manifest
 scripts/lib.mjs                          ← shared helpers (dev server, packer, tests)
 scripts/fetch-libraries.mjs              ← downloads CodeMirror 1.0 into .h5p-libraries/
 scripts/dependencies.json                ← commit-pinned H5P dependencies
 scripts/pack.mjs, scripts/zip.mjs        ← builds dist/*.h5p with zero npm dependencies
 test/*.test.mjs                          ← node:test test suite
-.devcontainer/devcontainer.json          ← Node 24 Codespaces template configuration
-.github/workflows/ci.yml                 ← tests, pack, artifact upload, and v* tag releases
+.devcontainer/devcontainer.json          ← Python 3.12 + Node 24 + Java 21 Codespaces template
+.github/workflows/ci.yml                 ← tests, runnable examples, pack, and v* tag releases
 ```
 
 Only files returned by `ownLibraryFiles()` in `scripts/lib.mjs` (`library.json`, `semantics.json`, `icon.svg`, `language/*.json`, and entries listed in `preloadedJs`/`preloadedCss`) are included in the H5P library/package. Any new library asset must be referenced in `library.json` or added to `ownLibraryFiles()`.

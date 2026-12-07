@@ -1,13 +1,25 @@
 {
   "name": "H5P GitHub Code Highlighter",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "24"
+    },
+    "ghcr.io/devcontainers/features/java:1": {
+      "version": "21"
+    }
+  },
   "postCreateCommand": "npm ci && npm run setup",
   "postAttachCommand": "npm run dev",
-  "forwardPorts": [8080],
+  "forwardPorts": [8080, 8000],
   "portsAttributes": {
     "8080": {
       "label": "H5P Dev Player",
       "onAutoForward": "openPreview"
+    },
+    "8000": {
+      "label": "HTML/CSS Example",
+      "onAutoForward": "notify"
     }
   },
   "customizations": {
@@ -16,6 +28,8 @@
     },
     "vscode": {
       "extensions": [
+        "ms-python.python",
+        "redhat.java",
         "dbaeumer.vscode-eslint"
       ]
     }

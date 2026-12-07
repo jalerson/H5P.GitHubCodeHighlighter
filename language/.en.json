@@ -2,11 +2,11 @@
   "semantics": [
     {
       "label": "GitHub code URL",
-      "description": "Public GitHub file URL, e.g. https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py. Supports #L10 and #L10-L20 anchors to highlight lines automatically, as well as raw.githubusercontent.com URLs."
+      "description": "Public GitHub file URL, e.g. https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py. Supports #L10 and #L10-L20 anchors to highlight lines automatically, as well as raw.githubusercontent.com URLs."
     },
     {
       "label": "GitHub Codespaces template repository URL",
-      "description": "Optional. URL of a GitHub repository used as a Codespaces template, e.g. https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces (or with /tree/branch). Leave empty to hide the Codespaces button."
+      "description": "Optional. URL of a GitHub repository used as a Codespaces template, e.g. https://github.com/jalerson/H5P.GitHubCodeHighlighter (or with /tree/branch). Leave empty to hide the Codespaces button."
     },
     {
       "label": "Display options",

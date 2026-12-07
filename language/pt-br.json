@@ -2,11 +2,11 @@
   "semantics": [
     {
       "label": "URL do código no GitHub",
-      "description": "URL de um arquivo público no GitHub, ex.: https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py. Suporta âncoras #L10 e #L10-L20 para destacar linhas automaticamente, além de URLs raw.githubusercontent.com."
+      "description": "URL de um arquivo público no GitHub, ex.: https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py. Suporta âncoras #L10 e #L10-L20 para destacar linhas automaticamente, além de URLs raw.githubusercontent.com."
     },
     {
       "label": "URL do repositório modelo do GitHub Codespaces",
-      "description": "Opcional. URL de um repositório do GitHub usado como modelo do Codespaces, ex.: https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces (ou com /tree/branch). Deixe em branco para ocultar o botão do Codespaces."
+      "description": "Opcional. URL de um repositório do GitHub usado como modelo do Codespaces, ex.: https://github.com/jalerson/H5P.GitHubCodeHighlighter (ou com /tree/branch). Deixe em branco para ocultar o botão do Codespaces."
     },
     {
       "label": "Opções de exibição",

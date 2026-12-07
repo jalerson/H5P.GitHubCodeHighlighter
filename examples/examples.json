@@ -15,15 +15,15 @@
       "id": "python-codespaces",
       "title": "Python — Word frequency (#L21-L22 + Codespaces)",
       "tag": "Python",
-      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py#L21-L22",
-      "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces"
+      "codeUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/python/word_counter.py#L21-L22",
+      "codespacesRepoUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter"
     },
     {
       "id": "javascript-nord",
       "title": "JavaScript — Nord theme + button above",
       "tag": "JavaScript",
-      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/javascript/requisicoes.js#L14-L19",
-      "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces",
+      "codeUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/javascript/requests.js#L14-L19",
+      "codespacesRepoUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter",
       "display": {
         "buttonPosition": "above",
         "theme": "nord"
@@ -33,7 +33,7 @@
       "id": "css-no-codespaces",
       "title": "CSS — No Codespaces button + max height",
       "tag": "CSS",
-      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/css/style.css",
+      "codeUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/css/style.css",
       "display": {
         "maxHeight": 280,
         "highlightLines": "1-6"
@@ -43,8 +43,8 @@
       "id": "java-tabsize",
       "title": "Java — 4-space tabs + multiple highlights",
       "tag": "Java",
-      "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/java/Main.java#L10-L15",
-      "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces",
+      "codeUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter/blob/main/examples/java/Main.java#L9-L13",
+      "codespacesRepoUrl": "https://github.com/jalerson/H5P.GitHubCodeHighlighter",
       "display": {
         "tabSize": 4,
         "highlightLines": "1,3"
@@ -54,7 +54,7 @@
       "id": "html-raw",
       "title": "HTML — Direct raw.githubusercontent.com URL",
       "tag": "HTML",
-      "codeUrl": "https://raw.githubusercontent.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/main/examples/html/index.html"
+      "codeUrl": "https://raw.githubusercontent.com/jalerson/H5P.GitHubCodeHighlighter/main/examples/html/index.html"
     }
   ]
 }
