@@ -1,26 +1,26 @@
 {
   "l10n": {
-    "openCodespacesLabel": "Abrir no GitHub Codespaces",
-    "newTabNotice": "(abre em uma nova aba)",
-    "viewOnGitHubLabel": "Ver no GitHub",
-    "copyLabel": "Copiar",
-    "copiedLabel": "Copiado!",
-    "copyErrorLabel": "Não foi possível copiar",
-    "loadingLabel": "Carregando código do GitHub...",
-    "loadErrorLabel": "Não foi possível carregar o código do GitHub.",
-    "invalidUrlLabel": "URL de código do GitHub inválida."
+    "openCodespacesLabel": "Open in GitHub Codespaces",
+    "newTabNotice": "(opens in a new tab)",
+    "viewOnGitHubLabel": "View on GitHub",
+    "copyLabel": "Copy",
+    "copiedLabel": "Copied!",
+    "copyErrorLabel": "Could not copy",
+    "loadingLabel": "Loading code from GitHub...",
+    "loadErrorLabel": "Could not load code from GitHub.",
+    "invalidUrlLabel": "Invalid GitHub code URL."
   },
   "examples": [
     {
       "id": "python-codespaces",
-      "title": "Python — Palavras mais frequentes (#L21-L22 + Codespaces)",
+      "title": "Python — Word frequency (#L21-L22 + Codespaces)",
       "tag": "Python",
       "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/python/contador_palavras.py#L21-L22",
       "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces"
     },
     {
       "id": "javascript-nord",
-      "title": "JavaScript — Tema Nord + botão acima",
+      "title": "JavaScript — Nord theme + button above",
       "tag": "JavaScript",
       "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/javascript/requisicoes.js#L14-L19",
       "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces",
@@ -30,8 +30,8 @@
       }
     },
     {
-      "id": "css-sem-codespaces",
-      "title": "CSS — Sem botão Codespaces + altura máxima",
+      "id": "css-no-codespaces",
+      "title": "CSS — No Codespaces button + max height",
       "tag": "CSS",
       "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/css/style.css",
       "display": {
@@ -41,7 +41,7 @@
     },
     {
       "id": "java-tabsize",
-      "title": "Java — Tab 4 espaços + múltiplos destaques",
+      "title": "Java — 4-space tabs + multiple highlights",
       "tag": "Java",
       "codeUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/blob/main/examples/java/Main.java#L10-L15",
       "codespacesRepoUrl": "https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces",
@@ -52,7 +52,7 @@
     },
     {
       "id": "html-raw",
-      "title": "HTML — URL raw.githubusercontent.com",
+      "title": "HTML — Direct raw.githubusercontent.com URL",
       "tag": "HTML",
       "codeUrl": "https://raw.githubusercontent.com/jalerson/H5P.CodeHighlighterGitHubCodespaces/main/examples/html/index.html"
     }

@@ -33,14 +33,14 @@ function isUpToDate(dependency) {
 async function fetchLibrary(dependency) {
   const current = isUpToDate(dependency);
   if (current && !force) {
-    console.log(`✓ ${current} (${dependency.repository}@${dependency.ref.slice(0, 7)}) já está atualizado`);
+    console.log(`✓ ${current} (${dependency.repository}@${dependency.ref.slice(0, 7)}) is already up to date`);
     return;
   }
 
   const url = `https://codeload.github.com/${dependency.repository}/tar.gz/${dependency.ref}`;
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(`Falha ao baixar ${url}: HTTP ${response.status}`);
+    throw new Error(`Failed to download ${url}: HTTP ${response.status}`);
   }
 
   const workDir = mkdtempSync(path.join(tmpdir(), 'h5p-lib-'));
@@ -68,7 +68,7 @@ try {
   for (const dependency of libraries) {
     await fetchLibrary(dependency);
   }
-  console.log(`Bibliotecas em ${path.relative(ROOT, LIBRARIES_DIR)}/`);
+  console.log(`Libraries in ${path.relative(ROOT, LIBRARIES_DIR)}/`);
 }
 catch (error) {
   console.error(error.message);

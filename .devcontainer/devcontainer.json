@@ -6,7 +6,7 @@
   "forwardPorts": [8080],
   "portsAttributes": {
     "8080": {
-      "label": "Player H5P",
+      "label": "H5P Dev Player",
       "onAutoForward": "openPreview"
     }
   },

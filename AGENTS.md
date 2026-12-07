@@ -1,66 +1,59 @@
 # AGENTS.md
 
-Guia para agentes de IA que trabalham neste repositório.
+Guide for AI coding agents working in this repository.
 
-## O que é
+## Overview
 
-Uma **biblioteca H5P** (`H5P.GitHubCodeHighlighter`) que busca o código-fonte diretamente de uma URL pública do GitHub (`raw.githubusercontent.com`), exibe-o com *syntax highlighting* usando `CodeMirror 1.0` (`H5P-CodeMirror`), inclui um cabeçalho discreto com nome do arquivo, botão **Copiar** e link **Ver no GitHub**, destaca linhas a partir de âncoras `#L…` e/ou configuração manual e, opcionalmente, exibe um botão **Open in GitHub Codespaces** (`https://codespaces.new/<owner>/<repo>?quickstart=1`).
+An **H5P library** (`H5P.GitHubCodeHighlighter`) that fetches source code directly from a public GitHub URL (`raw.githubusercontent.com`), renders it with syntax highlighting using `CodeMirror 1.0` (`H5P-CodeMirror`), displays a discreet header with the filename, a **Copy** button, and a **View on GitHub** link, highlights lines from `#L…` URL anchors and/or manual configuration, and optionally renders an **Open in GitHub Codespaces** button (`https://codespaces.new/<owner>/<repo>[/tree/<branch>]?quickstart=1`).
 
-O objetivo é manter o código em um único lugar (o repositório GitHub), sem duplicar o código dentro do `content.json` do H5P.
+The repository is also a GitHub Codespaces template with a local H5P development player.
 
-## Estrutura
+## Repository layout
 
 ```
-library.json, semantics.json, icon.svg   ← a biblioteca H5P fica na RAIZ do repositório
-h5p-github-code-highlighter.js           ← componente (IIFE em H5P.GitHubCodeHighlighter)
+library.json, semantics.json, icon.svg   ← H5P library files live at the repository ROOT
+h5p-github-code-highlighter.js           ← component (IIFE attaching H5P.GitHubCodeHighlighter)
 h5p-github-code-highlighter.css
-language/.en.json, language/pt-br.json   ← traduções de semantics.json
-dev/server.mjs, dev/public/              ← player de desenvolvimento (h5p-standalone)
-examples/examples.json                   ← exemplos apontando para URLs reais no GitHub
-scripts/lib.mjs                          ← helpers compartilhados (servidor, pack, testes)
-scripts/fetch-libraries.mjs              ← baixa CodeMirror 1.0 para .h5p-libraries/
-scripts/dependencies.json                ← dependências fixadas por commit
-scripts/pack.mjs, scripts/zip.mjs        ← gera dist/*.h5p (sem dependências npm)
-test/*.test.mjs                          ← node:test
-.devcontainer/devcontainer.json          ← Node 24 com player H5P
-.github/workflows/ci.yml                 ← testes, pack e release em tags v*
+language/.en.json, language/pt-br.json   ← semantics.json translations
+dev/server.mjs, dev/public/              ← development player (h5p-standalone)
+docs/player.png                          ← README screenshot of the rendered component
+examples/examples.json                   ← sample items pointing to real public GitHub URLs
+scripts/lib.mjs                          ← shared helpers (dev server, packer, tests)
+scripts/fetch-libraries.mjs              ← downloads CodeMirror 1.0 into .h5p-libraries/
+scripts/dependencies.json                ← commit-pinned H5P dependencies
+scripts/pack.mjs, scripts/zip.mjs        ← builds dist/*.h5p with zero npm dependencies
+test/*.test.mjs                          ← node:test test suite
+.devcontainer/devcontainer.json          ← Node 24 Codespaces template configuration
+.github/workflows/ci.yml                 ← tests, pack, artifact upload, and v* tag releases
 ```
 
-Só entram no pacote/biblioteca os arquivos devolvidos por `ownLibraryFiles()` em `scripts/lib.mjs`
-(`library.json`, `semantics.json`, `icon.svg`, `language/*.json` e os `preloadedJs`/`preloadedCss`).
-Arquivos novos da biblioteca precisam constar em `library.json` ou nessa função.
+Only files returned by `ownLibraryFiles()` in `scripts/lib.mjs` (`library.json`, `semantics.json`, `icon.svg`, `language/*.json`, and entries listed in `preloadedJs`/`preloadedCss`) are included in the H5P library/package. Any new library asset must be referenced in `library.json` or added to `ownLibraryFiles()`.
 
-## Comandos
+## Commands
 
 ```bash
-npm install          # instala h5p-standalone (única dependência)
-npm run setup        # baixa CodeMirror 1.0 (H5P-CodeMirror) em .h5p-libraries/
-npm run dev          # player em http://127.0.0.1:8080 (PORT/HOST configuráveis); recarga automática
-npm test             # obrigatório antes de concluir qualquer mudança
-npm run pack         # dist/H5P.GitHubCodeHighlighter-<versão>.h5p
+npm install          # installs h5p-standalone (the only npm dependency)
+npm run setup        # downloads CodeMirror 1.0 (H5P-CodeMirror) into .h5p-libraries/
+npm run dev          # dev player at http://127.0.0.1:8080 (PORT/HOST configurable) with live reload
+npm test             # required before completing any change
+npm run pack         # outputs dist/H5P.GitHubCodeHighlighter-<version>.h5p
 ```
 
-Node.js ≥ 22.2 (usa `zlib.crc32`). Sem bundler, sem transpilação: o JS da biblioteca roda direto no navegador.
+Requires Node.js ≥ 22.2 (uses `zlib.crc32`). No bundler or transpilation: library JS runs directly in the browser.
 
-## Convenções
+## Conventions
 
-- **Idioma:** código, identificadores, `semantics.json` e `.en.json` em inglês. README, exemplos,
-  mensagens de scripts e textos do player em português (pt-BR).
-- **JS da biblioteca:** ES2015+ sem módulos (IIFE recebendo `H5P.jQuery` e `H5P.EventDispatcher`),
-  `'use strict'`, classes CSS com prefixo `h5p-gch-`. Não usar dependências externas além de `CodeMirror 1.0` e do H5P core.
-- **Semantics:** ao adicionar/remover/reordenar campos em `semantics.json`, atualize
-  `language/.en.json` e `language/pt-br.json` com a mesma estrutura (há teste para isso) e os
-  `DEFAULTS` no JS.
-- **Versionamento H5P:** mudanças compatíveis → `patchVersion`; novos campos → `minorVersion`
-  (o nome da pasta `Machine.Name-major.minor` muda; o player e o pack já derivam isso de `library.json`).
-  Mantenha `package.json#version` igual a `major.minor.patch`.
-- **Codespaces:** o botão só é exibido quando `codespacesRepoUrl` for preenchida com uma URL válida de repositório do GitHub, sempre com `quickstart=1` fixo e `target="_blank"`.
+- **Language:** code, identifiers, docs (`README.md`, `AGENTS.md`), dev player UI, scripts, tests, `semantics.json`, and `language/.en.json` are in English. `language/pt-br.json` provides the Brazilian Portuguese H5P translation.
+- **Library JS:** ES2015+ without ES modules (IIFE receiving `H5P.jQuery` and `H5P.EventDispatcher`), `'use strict'`, CSS classes prefixed with `h5p-gch-`. No external dependencies beyond `CodeMirror 1.0` and H5P core.
+- **Semantics & translations:** whenever fields in `semantics.json` are added, removed, or reordered, update `language/.en.json` and `language/pt-br.json` with the exact same structure (verified by `test/content.test.mjs`) as well as `DEFAULTS` in `h5p-github-code-highlighter.js`.
+- **H5P versioning:** backward-compatible fixes → `patchVersion`; new fields → `minorVersion` (which changes the `Machine.Name-major.minor` folder name; both dev server and packer derive it from `library.json`). Keep `package.json#version` in sync with `major.minor.patch`.
+- **Codespaces button:** rendered only when `codespacesRepoUrl` is a valid GitHub repository URL; always appends `?quickstart=1` and opens with `target="_blank"`.
 
-## Pontos de atenção
+## Key technical notes
 
-- O componente lê o arquivo via `fetch()` em `https://raw.githubusercontent.com/...` — funciona apenas para repositórios **públicos** e requer que o LMS/Moodle não bloqueie `raw.githubusercontent.com` via `Content-Security-Policy` (`connect-src`).
-- O botão de copiar usa `navigator.clipboard.writeText` com fallback via `textarea` + `execCommand('copy')` para funcionar mesmo dentro de iframes H5P sem a *Permissions-Policy* `clipboard-write`.
-- O badge do Codespaces vem de `https://github.com/codespaces/badge.svg`; se falhar, o JS troca por um botão de texto.
-- `H5PStandalone` deixa de existir como global depois que o primeiro player carrega; por isso `dev/public/player.js` guarda a referência antes.
-- Não edite `.h5p-libraries/` (gerado e ignorado pelo git). Para atualizar uma dependência, mude o `ref` em `scripts/dependencies.json` e rode `npm run setup -- --force`.
-- O pack exclui dotfiles (exceto `language/.en.json`, que é da própria biblioteca) e arquivos com extensões fora da whitelist padrão do H5P (ex.: `LICENSE`).
+- Source code is fetched via `fetch()` from `https://raw.githubusercontent.com/...` — works only for **public** repositories and requires the LMS not to block `raw.githubusercontent.com` via `Content-Security-Policy` (`connect-src`).
+- Copy uses `navigator.clipboard.writeText` with a `textarea` + `document.execCommand('copy')` fallback so it still works inside H5P iframes lacking `clipboard-write` permission policy.
+- The Codespaces badge loads from `https://github.com/codespaces/badge.svg`; if blocked/offline, it falls back to a styled text button.
+- `H5PStandalone` is no longer reachable as a global after the first player mounts, so `dev/public/player.js` captures the reference up front.
+- Do not edit `.h5p-libraries/` (generated and gitignored). To upgrade a dependency, update its `ref` in `scripts/dependencies.json` and run `npm run setup -- --force`.
+- The packer excludes dotfiles (except `language/.en.json` for our own library) and files outside the standard H5P extension whitelist (such as `LICENSE`).

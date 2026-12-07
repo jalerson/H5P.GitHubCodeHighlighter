@@ -89,7 +89,7 @@ try {
   });
 }
 catch (error) {
-  console.warn(`Live reload desativado: ${error.message}`);
+  console.warn(`Live reload disabled: ${error.message}`);
 }
 
 // --- Routes ------------------------------------------------------------------
@@ -143,7 +143,7 @@ function handle(req, res) {
     const manifest = readExamplesManifest();
     const example = findExample(contentMatch[1], manifest);
     if (!example) {
-      return sendError(res, 404, `Exemplo "${contentMatch[1]}" não encontrado`);
+      return sendError(res, 404, `Example "${contentMatch[1]}" not found`);
     }
     try {
       return sendJson(res, contentMatch[2] === 'h5p.json'
@@ -182,10 +182,10 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, HOST, () => {
   const { missing } = resolveDependencies();
   if (missing.length) {
-    console.warn(`⚠ Bibliotecas ausentes: ${missing.join(', ')}. Execute: npm run setup`);
+    console.warn(`⚠ Missing libraries: ${missing.join(', ')}. Run: npm run setup`);
   }
   if (!existsSync(STANDALONE_DIR)) {
-    console.warn('⚠ h5p-standalone não encontrado. Execute: npm install');
+    console.warn('⚠ h5p-standalone not found. Run: npm install');
   }
-  console.log(`Player H5P em http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+  console.log(`H5P Dev Player at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
 });

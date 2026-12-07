@@ -36,7 +36,7 @@ test('every example has a unique id and valid GitHub URLs matching semantics reg
   const ids = new Set();
 
   for (const example of manifest.examples) {
-    assert.ok(!ids.has(example.id), `id duplicado: ${example.id}`);
+    assert.ok(!ids.has(example.id), `duplicate id: ${example.id}`);
     ids.add(example.id);
     assert.match(example.id, /^[\w-]+$/);
     assert.match(example.codeUrl, codeUrlPattern, example.id);
@@ -81,7 +81,7 @@ test('library.json references existing files and matches package.json version', 
   }
 });
 
-test('dependencies resolve cleanly when installed', { skip: !existsSync(LIBRARIES_DIR) && 'execute npm run setup' }, () => {
+test('dependencies resolve cleanly when installed', { skip: !existsSync(LIBRARIES_DIR) && 'run npm run setup' }, () => {
   const { folders, missing } = resolveDependencies({ includeEditor: true });
   assert.deepEqual(missing, []);
   assert.deepEqual(folders, ['CodeMirror-1.0']);

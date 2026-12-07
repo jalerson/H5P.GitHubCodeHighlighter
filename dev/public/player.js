@@ -2,7 +2,7 @@
 (async function () {
   'use strict';
 
-  const ALL = 'todos';
+  const ALL = 'all';
   // Keep a reference: H5PStandalone is no longer reachable as a global after the first player loads.
   const Player = H5PStandalone.H5P;
 
@@ -40,12 +40,12 @@
     `v${data.library.majorVersion}.${data.library.minorVersion}.${data.library.patchVersion}`;
 
   if (data.missingLibraries.length) {
-    warn(`Bibliotecas ausentes: ${data.missingLibraries.join(', ')}. Execute "npm run setup" e recarregue a página.`);
+    warn(`Missing libraries: ${data.missingLibraries.join(', ')}. Run "npm run setup" and reload the page.`);
   }
 
   const selected = decodeURIComponent(location.hash.slice(1)) || data.examples[0].id;
 
-  const navItems = [{ id: ALL, title: 'Todos os exemplos', tag: '' }, ...data.examples];
+  const navItems = [{ id: ALL, title: 'All examples', tag: '' }, ...data.examples];
   for (const item of navItems) {
     const link = el('a', { href: `#${item.id}` }, [
       el('span', { text: item.title }),
@@ -62,7 +62,7 @@
     : data.examples.filter((example) => example.id === selected);
 
   if (!visible.length) {
-    warn(`Exemplo "${selected}" não encontrado.`);
+    warn(`Example "${selected}" not found.`);
   }
 
   for (const example of visible) {
@@ -96,7 +96,7 @@
     }
     catch (error) {
       console.error(error);
-      warn(`Falha ao carregar "${example.title}": ${error.message || error}`);
+      warn(`Failed to load "${example.title}": ${error.message || error}`);
     }
   }
 

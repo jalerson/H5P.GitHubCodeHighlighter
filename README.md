@@ -1,81 +1,95 @@
 # H5P.GitHubCodeHighlighter
 
-Tipo de conteúdo **H5P** que busca um arquivo de código-fonte diretamente de uma URL pública do **GitHub**, renderiza-o com *syntax highlighting* via **CodeMirror** (`H5P-CodeMirror`) e, opcionalmente, exibe um botão **Open in GitHub Codespaces** apontando para um repositório modelo.
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/jalerson/H5P.GitHubCodeHighlighter?quickstart=1)
 
-O objetivo é manter o código em **um único lugar** (o repositório no GitHub), sem duplicar o código dentro do conteúdo H5P.
+An **H5P** content type (`H5P.GitHubCodeHighlighter`) that fetches a source file directly from a public **GitHub** URL, renders it with syntax highlighting via **CodeMirror** (`H5P-CodeMirror`), and optionally shows an **Open in GitHub Codespaces** button pointing to a template repository.
 
----
+![H5P.GitHubCodeHighlighter rendered in the development player](docs/player.png)
 
-## Recursos
+The goal is to keep source code in **one single place** (its GitHub repository), without duplicating code inside H5P content files.
 
-- **Fonte única no GitHub:** aceita URLs padrão (`https://github.com/<dono>/<repo>/blob/<ref>/<arquivo>`) e URLs `raw.githubusercontent.com`, buscando o código direto do navegador sem backend ou token.
-- **Destaque automático de linhas pela URL:** âncoras do GitHub como `#L21` ou `#L21-L22` (inclusive com coluna, `#L21C1-L22C20`) destacam as linhas automaticamente e podem ser combinadas com o campo manual `highlightLines`.
-- **Detecção automática de linguagem:** identifica o modo do CodeMirror pelo nome/extensão do arquivo, com opção de sobrescrever manualmente.
-- **Cabeçalho discreto:** exibe o nome do arquivo, botão **Copiar** (com fallback para iframes) e link **Ver no GitHub**.
-- **GitHub Codespaces opcional:** se a URL de um repositório modelo for informada, exibe o botão **Open in GitHub Codespaces** apontando para `https://codespaces.new/<dono>/<repo>[/tree/<branch>]?quickstart=1` (em nova aba). Quando omitida, o botão não aparece.
-- **Opções de exibição (CodeMirror):** posição do botão (acima/abaixo), tema claro (`default`) ou escuro (`nord`), altura máxima, números de linha, quebra automática de linha, recolhimento de blocos (*fold gutter*), tamanho da tabulação, destaque de linhas e sobrescrita de linguagem.
-- **Tradução:** interface em inglês (`en`) e português do Brasil (`pt-br`).
+This repository is also a **GitHub Codespaces template**: clicking the badge above launches a ready-to-use Node.js 24 environment that installs dependencies and starts the H5P development player automatically.
 
 ---
 
-## Campos do componente (`semantics.json`)
+## Features
 
-| Campo | Obrigatório | Descrição |
+- **Single source of truth on GitHub:** accepts standard GitHub file URLs (`https://github.com/<owner>/<repo>/blob/<ref>/<path>`), `/raw/` URLs, and direct `raw.githubusercontent.com` URLs, fetching the file straight from the browser with no backend or API token.
+- **Automatic line highlighting from the URL:** GitHub line anchors such as `#L21`, `#L21-L22`, or `#L21C1-L22C20` highlight those lines automatically and can be combined with the manual `highlightLines` option.
+- **Automatic language detection:** resolves the CodeMirror syntax mode from the filename/extension, with an optional manual override.
+- **Discreet header bar:** shows the filename, detected language badge, a **Copy** button (with iframe-safe fallback), and a **View on GitHub** link.
+- **Optional GitHub Codespaces button:** when a template repository URL is provided, displays an **Open in GitHub Codespaces** button pointing to `https://codespaces.new/<owner>/<repo>[/tree/<branch>]?quickstart=1` (opening in a new tab). When omitted, no button is rendered.
+- **CodeMirror display options:** button position (`below`/`above`), color theme (`default` light or `nord` dark), max height, line numbers, automatic line wrapping, code folding gutter, tab size, highlight lines, and language override.
+- **Localization:** includes English (`en`) and Brazilian Portuguese (`pt-br`) UI translations.
+
+---
+
+## Content parameters (`semantics.json`)
+
+| Field | Required | Description |
 |---|---|---|
-| **URL do código no GitHub** (`codeUrl`) | Sim | URL do arquivo no GitHub (`github.com/.../blob/...` ou `raw.githubusercontent.com/...`). Suporta `#L10` e `#L10-L20`. |
-| **URL do repositório modelo do GitHub Codespaces** (`codespacesRepoUrl`) | Não | URL do repositório modelo (ex.: `https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces` ou com `/tree/<branch>`). Se vazio, o botão não é exibido. |
-| **Opções de exibição** (`display`) | Não | Posição do botão (`below`/`above`), tema (`default`/`nord`), altura máxima (`maxHeight`), números de linha (`lineNumbers`), quebra de linha (`lineWrapping`), recolher blocos (`foldGutter`), tamanho da tabulação (`tabSize`), destaque de linhas (`highlightLines`) e linguagem (`language`). |
-| **Textos da interface** (`l10n`) | Não | Rótulos traduzíveis da interface (botão Codespaces, copiar, ver no GitHub, carregamento e erros). |
+| **GitHub code URL** (`codeUrl`) | Yes | Public GitHub file URL (`github.com/.../blob/...`, `github.com/.../raw/...`, or `raw.githubusercontent.com/...`). Supports `#L10` and `#L10-L20` anchors. |
+| **GitHub Codespaces template repository URL** (`codespacesRepoUrl`) | No | Template repository URL (e.g. `https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces` or with `/tree/<branch>`). Leave empty to hide the button. |
+| **Display options** (`display`) | No | Button position (`below`/`above`), color theme (`default`/`nord`), max height (`maxHeight`), line numbers (`lineNumbers`), line wrapping (`lineWrapping`), fold gutter (`foldGutter`), tab size (`tabSize`), highlight lines (`highlightLines`), and language override (`language`). |
+| **User interface texts** (`l10n`) | No | Translatable UI labels (Codespaces button, Copy/Copied, View on GitHub, loading and error messages). |
 
 ---
 
-## Limitações conhecidas
+## Known limitations
 
-- **Repositórios públicos apenas:** o `fetch()` no navegador consulta `raw.githubusercontent.com` sem autenticação; repositórios privados retornam `404`.
-- **Rede e CSP:** o navegador do estudante precisa acessar `https://raw.githubusercontent.com`. Se o LMS (ex.: Moodle) aplicar um header `Content-Security-Policy` restritivo, libere `https://raw.githubusercontent.com` em `connect-src`.
-- **Cache:** o CDN do `raw.githubusercontent.com` usa `cache-control: max-age=300` (~5 minutos).
-- **Estabilidade do link:** apontar para `blob/main/...` reflete edições automaticamente; para fixar uma versão imutável, use um *commit SHA* ou *tag* na URL.
+- **Public repositories only:** browser-side `fetch()` requests to `raw.githubusercontent.com` are unauthenticated; private repositories return `404`.
+- **Network & LMS CSP:** the learner's browser must be able to reach `https://raw.githubusercontent.com`. If your LMS (e.g. Moodle) enforces a strict `Content-Security-Policy`, allow `https://raw.githubusercontent.com` in `connect-src`.
+- **CDN cache:** `raw.githubusercontent.com` serves files with `cache-control: max-age=300` (~5 minutes).
+- **Mutability vs. pinning:** pointing to `blob/main/...` automatically reflects edits made on GitHub; to pin an immutable snapshot, use a commit SHA or tag in the URL.
 
 ---
 
-## Testar localmente
+## Run in the browser
 
-Requer Node.js ≥ 22.2.
+### In GitHub Codespaces
+
+1. Click the **Open in GitHub Codespaces** badge at the top of this README.
+2. Wait for the container setup (`npm ci && npm run setup`).
+3. The H5P development player opens automatically on port **8080** (*Ports* tab → *H5P Dev Player*).
+
+### Locally
+
+Requires Node.js ≥ 22.2.
 
 ```bash
 git clone https://github.com/jalerson/H5P.GitHubCodeHighlighter.git
 cd H5P.GitHubCodeHighlighter
 npm install
-npm run setup   # baixa CodeMirror 1.0 (H5P-CodeMirror) em .h5p-libraries/
-npm run dev     # http://127.0.0.1:8080  (use PORT=xxxx para outra porta)
+npm run setup   # downloads CodeMirror 1.0 (H5P-CodeMirror) into .h5p-libraries/
+npm run dev     # http://127.0.0.1:8080  (set PORT=xxxx for another port)
 ```
 
-O player usa o [h5p-standalone](https://github.com/tunapanda/h5p-standalone) e carrega os exemplos declarados em [`examples/examples.json`](examples/examples.json). Use `#todos` na URL para visualizar todos os exemplos de uma vez.
+The player uses [h5p-standalone](https://github.com/tunapanda/h5p-standalone) and builds each example on the fly from [`examples/examples.json`](examples/examples.json). Use `#all` in the URL to view all examples together.
 
 ---
 
-## Instalar no Moodle (ou outra plataforma H5P)
+## Install in Moodle (or another H5P platform)
 
 ```bash
-npm run pack                                 # gera dist/H5P.GitHubCodeHighlighter-<versão>.h5p
-npm run pack -- --example=javascript-nord    # usa outro exemplo como conteúdo do pacote
+npm run pack                                 # outputs dist/H5P.GitHubCodeHighlighter-<version>.h5p
+npm run pack -- --example=javascript-nord    # pack with a different example as sample content
 ```
 
-Envie o arquivo `.h5p` ao banco de conteúdo do Moodle (ou em *Administração do site → H5P → Gerenciar tipos de conteúdo H5P*). O pacote inclui `H5P.GitHubCodeHighlighter` e sua única dependência (`CodeMirror 1.0`). Cada tag `v*` publica o pacote como *release* pelo GitHub Actions.
+Upload the `.h5p` file to Moodle's Content Bank (or *Site administration → H5P → Manage H5P content types*). The package bundles `H5P.GitHubCodeHighlighter` and its only dependency (`CodeMirror 1.0`). Every `v*` tag publishes the `.h5p` package as a GitHub Release via GitHub Actions.
 
 ---
 
 ## Scripts
 
-| Comando | O que faz |
+| Command | Description |
 |---|---|
-| `npm run setup` | Baixa `CodeMirror 1.0` fixado em [`scripts/dependencies.json`](scripts/dependencies.json). |
-| `npm run dev` | Sobe o player de desenvolvimento com recarga automática. |
-| `npm test` | Testes (`node:test`) de parsing de URLs, highlight de linhas, idioma, conteúdo, traduções e ZIP. |
-| `npm run pack` | Gera o pacote `.h5p` instalável em `dist/`. |
+| `npm run setup` | Downloads `CodeMirror 1.0` pinned in [`scripts/dependencies.json`](scripts/dependencies.json). |
+| `npm run dev` | Starts the development player with live reload. |
+| `npm test` | Runs `node:test` unit tests for URL parsing, line highlights, language detection, content params, translations, and ZIP packing. |
+| `npm run pack` | Builds an installable `.h5p` package in `dist/`. |
 
 ---
 
-## Créditos e licença
+## Credits & License
 
-MIT © Jalerson Lima. Baseado em [H5P-CodeMirror](https://github.com/DegrangeM/H5P-CodeMirror) (Mathieu Degrange / Marijn Haverbeke, MIT) e inspirado em [H5P.CodeHighlighterGitHubCodespaces](https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces).
+MIT © Jalerson Lima. Built on [H5P-CodeMirror](https://github.com/DegrangeM/H5P-CodeMirror) (Mathieu Degrange / Marijn Haverbeke, MIT) and inspired by [H5P.CodeHighlighterGitHubCodespaces](https://github.com/jalerson/H5P.CodeHighlighterGitHubCodespaces).

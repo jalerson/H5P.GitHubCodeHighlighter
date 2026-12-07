@@ -158,7 +158,7 @@ test('stripSingleTrailingNewline strips only one trailing newline', () => {
 });
 
 test('resolveLanguageMode detects languages via CodeMirror mode/meta.js', {
-  skip: !existsSync(path.join(LIBRARIES_DIR, 'CodeMirror-1.0', 'mode', 'meta.js')) && 'execute npm run setup'
+  skip: !existsSync(path.join(LIBRARIES_DIR, 'CodeMirror-1.0', 'mode', 'meta.js')) && 'run npm run setup'
 }, () => {
   const cmSandbox = { CodeMirror: {} };
   const ctx = vm.createContext(cmSandbox);

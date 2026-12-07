@@ -30,13 +30,13 @@ const manifest = readExamplesManifest();
 const exampleId = argument('example') || manifest.examples[0].id;
 const example = findExample(exampleId, manifest);
 if (!example) {
-  console.error(`Exemplo "${exampleId}" não encontrado em examples/examples.json`);
+  console.error(`Example "${exampleId}" not found in examples/examples.json`);
   process.exit(1);
 }
 
 const { folders, missing } = resolveDependencies({ includeEditor: true });
 if (missing.length) {
-  console.error(`Bibliotecas ausentes: ${missing.join(', ')}. Execute: npm run setup`);
+  console.error(`Missing libraries: ${missing.join(', ')}. Run: npm run setup`);
   process.exit(1);
 }
 
@@ -68,6 +68,6 @@ for (const folder of folders) {
 mkdirSync(path.dirname(outFile), { recursive: true });
 writeFileSync(outFile, createZip(entries));
 
-console.log(`✓ ${path.relative(ROOT, outFile)} (${entries.length} arquivos)`);
-console.log(`  conteúdo: ${example.title}`);
-console.log(`  bibliotecas: ${[ownFolder, ...folders].join(', ')}`);
+console.log(`✓ ${path.relative(ROOT, outFile)} (${entries.length} files)`);
+console.log(`  content: ${example.title}`);
+console.log(`  libraries: ${[ownFolder, ...folders].join(', ')}`);

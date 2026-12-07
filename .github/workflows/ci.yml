@@ -30,7 +30,7 @@ jobs:
           name: h5p-package
           path: dist/*.h5p
 
-      - name: Publicar release
+      - name: Publish release
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
